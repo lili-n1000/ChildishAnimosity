@@ -40,6 +40,7 @@ public class Gameplay : MonoBehaviour
     [SerializeField] private Canvas mainGameUI;
     [SerializeField] private WeaponUsage weapon;
     [SerializeField] private RueScript rueEnemy;
+    [SerializeField] private MinigameManager minigame;
 
     // Timer Management Things!
     [SerializeField] private Timer countdownTimer;
@@ -77,6 +78,8 @@ public class Gameplay : MonoBehaviour
     [SerializeField] private SoundEffect adinHasPerished;
     [SerializeField] private SoundEffect rueHasLost;
     [SerializeField] private SoundEffect timesUp;
+    [SerializeField] private SoundEffect attackBlockSuccess;
+    [SerializeField] private SoundEffect rueCry;
 
     private void PlaySound(SoundEffect sfx)
     {
@@ -223,14 +226,47 @@ public class Gameplay : MonoBehaviour
             rueHealth -= 1;
             rueHealthDisplay.text = rueHealth.ToString();
             Debug.Log("Rue Health = " + rueHealth);
+
+            CheckEndOfTurnState();
         }
-        else if (WeaponUsage.winLoseRue == true) {
+        else if (WeaponUsage.winLoseRue == true) 
+        {
+            Debug.Log($"Rue attacked with {weapon.rueTool}! Defend yourself!");
+            countdownTimer.StopCountdown();
+            minigame.StartMinigame(weapon.rueTool, HandleMinigameResult);
+        }
+        else
+        {
+            PlaySound(tieSound);
+            Debug.Log("It's a tie!");
+            StartCoroutine(TurnBreakRoutine());
+        }
+    }
+
+    // -----------------------------------
+    // MINIGAME MANAGEMENT
+    // -----------------------------------
+
+    private void HandleMinigameResult(bool savedHealth)
+    {
+        if (savedHealth)
+        {
+            Debug.Log("Successfully Blocked!");
+            StartCoroutine(TurnBreakRoutine());
+        }
+        else
+        {
             PlaySound(hitAdinSound);
             playerHealth -= 1;
             adinHealthDisplay.text = playerHealth.ToString();
             Debug.Log("Player Health = " + playerHealth);
-        }
 
+            CheckEndOfTurnState();
+        }
+    }
+
+    private void CheckEndOfTurnState()
+    {
         // If HPs are under 50%, danger prompt appears
         if (playerHealth <= maxPlayerHealth / 2 && underFiftyPlayer != true)
         {
@@ -267,7 +303,6 @@ public class Gameplay : MonoBehaviour
             StartCoroutine(TurnBreakRoutine());
         }
     }
-
 
     // -----------------------------------
     // TIME BREAK MANAGEMENT

@@ -99,7 +99,7 @@ TextureImporter:
   spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
-  spritePixelsToUnits: 100
+  spritePixelsToUnits: 15
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
@@ -163,147 +163,15 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Adin_MiniSprite_0
+      name: Adin_R_IdleEyeOpen
       rect:
         serializedVersion: 2
-        x: 21
-        y: 65
-        width: 24
-        height: 9
+        x: 9
+        y: 35
+        width: 19
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e10b8e555c85f60b0800000000000000
-      internalID: -5733266196046237666
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_1
-      rect:
-        serializedVersion: 2
-        x: 69
-        y: 67
-        width: 9
-        height: 8
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: daeb53b4e9fb54990800000000000000
-      internalID: -7402299725925990739
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_2
-      rect:
-        serializedVersion: 2
-        x: 77
-        y: 66
-        width: 11
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 571988272ca3da9c0800000000000000
-      internalID: -3914407894295473803
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_3
-      rect:
-        serializedVersion: 2
-        x: 88
-        y: 67
-        width: 6
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4fdf8040369ad1d40800000000000000
-      internalID: 5556783757979614708
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_4
-      rect:
-        serializedVersion: 2
-        x: 110
-        y: 64
-        width: 9
-        height: 13
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 227db36b36460cfc0800000000000000
-      internalID: -3476668532908107998
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_5
-      rect:
-        serializedVersion: 2
-        x: 118
-        y: 64
-        width: 7
-        height: 14
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d8ab45dfcfca42c60800000000000000
-      internalID: 7792543457839725197
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_6
-      rect:
-        serializedVersion: 2
-        x: 8
-        y: 34
-        width: 21
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -317,15 +185,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_7
+      name: Adin_R_IdleEyeClosed
       rect:
         serializedVersion: 2
-        x: 34
-        y: 34
-        width: 21
-        height: 27
+        x: 35
+        y: 35
+        width: 19
+        height: 25
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -339,15 +207,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_8
+      name: Adin_R_Walk1
       rect:
         serializedVersion: 2
-        x: 58
-        y: 34
-        width: 21
-        height: 28
+        x: 59
+        y: 35
+        width: 19
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -361,15 +229,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_9
+      name: Adin_R_Walk2
       rect:
         serializedVersion: 2
-        x: 82
-        y: 34
-        width: 21
-        height: 28
+        x: 83
+        y: 35
+        width: 19
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -383,15 +251,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_10
+      name: Adin_R_Hit
       rect:
         serializedVersion: 2
-        x: 105
-        y: 33
-        width: 26
-        height: 29
+        x: 106
+        y: 34
+        width: 24
+        height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -405,37 +273,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_11
-      rect:
-        serializedVersion: 2
-        x: 137
-        y: 40
-        width: 13
-        height: 18
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 475e7ff10a0cb60c0800000000000000
-      internalID: -4581356401955707532
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_12
+      name: Adin_L_IdleEyeOpen
       rect:
         serializedVersion: 2
         x: 10
-        y: 4
-        width: 21
-        height: 28
+        y: 5
+        width: 20
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -449,37 +295,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_13
+      name: Adin_L_Walk1
       rect:
         serializedVersion: 2
-        x: 36
-        y: 4
-        width: 21
-        height: 28
+        x: 62
+        y: 5
+        width: 19
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8a7553514cf4fbaf0800000000000000
-      internalID: -378496140087830616
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Adin_MiniSprite_14
-      rect:
-        serializedVersion: 2
-        x: 61
-        y: 4
-        width: 21
-        height: 28
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -493,15 +317,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_15
+      name: Adin_L_Walk2
       rect:
         serializedVersion: 2
-        x: 84
-        y: 4
-        width: 21
-        height: 28
+        x: 85
+        y: 5
+        width: 19
+        height: 26
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -515,15 +339,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Adin_MiniSprite_16
+      name: Adin_L_Hit
       rect:
         serializedVersion: 2
-        x: 105
-        y: 4
-        width: 26
-        height: 29
+        x: 106
+        y: 5
+        width: 24
+        height: 27
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -536,11 +360,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Adin_Ghost
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 41
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 96da74a0a511931458747b164473ff57
+      internalID: -2035244086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_L_IdleEyeClosed
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 5
+        width: 19
+        height: 26
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e257e2973d9d074eb84e0ebff9d7eda
+      internalID: 327686336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 098c3bf4714d3d54c8129c731536589c
     internalID: 0
     vertices: []
     indices: 
@@ -550,23 +418,24 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Adin_MiniSprite_0: -5733266196046237666
-      Adin_MiniSprite_1: -7402299725925990739
-      Adin_MiniSprite_10: 3370075900536233836
+      Adin_Ghost: -5733266196046237666
+      Adin_L_Hit: -5766705203349650301
+      Adin_L_IdleEyeClosed: -7402299725925990739
+      Adin_L_IdleEyeOpen: -1567932447283251976
+      Adin_L_Walk1: 7619479219963364667
+      Adin_L_Walk2: 3033307763835431491
+      Adin_MiniSprite_0: -1926186214
       Adin_MiniSprite_11: -4581356401955707532
-      Adin_MiniSprite_12: -1567932447283251976
       Adin_MiniSprite_13: -378496140087830616
-      Adin_MiniSprite_14: 7619479219963364667
-      Adin_MiniSprite_15: 3033307763835431491
-      Adin_MiniSprite_16: -5766705203349650301
       Adin_MiniSprite_2: -3914407894295473803
       Adin_MiniSprite_3: 5556783757979614708
       Adin_MiniSprite_4: -3476668532908107998
       Adin_MiniSprite_5: 7792543457839725197
-      Adin_MiniSprite_6: 1437836978733964618
-      Adin_MiniSprite_7: -2307905903948284214
-      Adin_MiniSprite_8: 7564043333672005529
-      Adin_MiniSprite_9: -3878841719809133634
+      Adin_R_Hit: 3370075900536233836
+      Adin_R_IdleEyeClosed: -2307905903948284214
+      Adin_R_IdleEyeOpen: 1437836978733964618
+      Adin_R_Walk1: 7564043333672005529
+      Adin_R_Walk2: -3878841719809133634
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

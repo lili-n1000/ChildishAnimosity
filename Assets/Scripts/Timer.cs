@@ -24,6 +24,11 @@ public class Timer : MonoBehaviour
     public void StopCountdown()
     {
         timeIsRunning = false;
+
+        if (timeDisplay != null)
+        {
+            timeDisplay.text = "--";
+        }
     }
 
     // Update is called once per frame

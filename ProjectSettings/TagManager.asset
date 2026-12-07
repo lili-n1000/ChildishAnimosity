@@ -61,6 +61,9 @@ TagManager:
   - name: TutorialPanel
     uniqueID: 3838683163
     locked: 0
+  - name: Minigames
+    uniqueID: 1571474365
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
