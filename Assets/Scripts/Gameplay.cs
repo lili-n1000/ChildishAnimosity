@@ -1,15 +1,19 @@
+using System.Collections;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
-using Unity.Tutorials.Editor;
 using TMPro;
 using System.Runtime.CompilerServices;
+using Unity.Tutorials.Editor;
 
 // This class is for the main gameplay loop. It will call from other classes to make the game function as intended.
 public class Gameplay : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    // -----------------------------------
+    // VARIABLES
+    // -----------------------------------
 
     // This will keep track of rounds as well as max rounds.
     public int rounds = 0;
@@ -20,6 +24,7 @@ public class Gameplay : MonoBehaviour
     public float maxPlayerHealth = 3f;
     public float rueHealth = 3f;
     public float maxRueHealth = 3f;
+    public float initialTime = 5f;
 
     // Object Stuff
     public GameObject scissor, book, paperweight;
@@ -31,11 +36,17 @@ public class Gameplay : MonoBehaviour
     // slide scripts/objects there without worrying for it to initialize wrong.
     [SerializeField] private InputActionReference chooseObject;
     [SerializeField] private GameObject gameOver;
+    [SerializeField] private GameObject tutorialPanel;
     [SerializeField] private GameObject victory;
     [SerializeField] private Canvas mainGameUI;
     [SerializeField] private WeaponUsage weapon;
     [SerializeField] private RueScript rueEnemy;
-    
+
+    // Timer Management Things!
+    [SerializeField] private Timer countdownTimer;
+    [SerializeField] private float turnBreakDuration = 0.5f;
+    private bool canPlay = false;
+
     // Displays
     [SerializeField] private TMP_Text rueHealthDisplay;
     [SerializeField] private TMP_Text adinHealthDisplay;
@@ -47,20 +58,51 @@ public class Gameplay : MonoBehaviour
     private bool underFiftyPlayer= false;
     private bool underFiftyRue = false;
 
+    // -----------------------------------
+    // SOUND MANAGEMENT
+    // -----------------------------------
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private AudioClip pickItem;
+    [SerializeField] private AudioClip hitRueSound;
+    [SerializeField] private AudioClip finalHitOnRueSound;
+    [SerializeField] private AudioClip tieSound;
+    [SerializeField] private AudioClip hitAdinSound;
+    [SerializeField] private AudioClip adinHasPerished;
+    [SerializeField] private AudioClip rueHasLost;
+    [SerializeField] private AudioClip timesUp;
+
+    private void PlaySound(AudioClip clip)
+    {
+        if (sfxSource != null && clip != null)
+        {
+            sfxSource.PlayOneShot(clip);
+        }
+    }
+
+    // -----------------------------------
+    // GAME MANAGEMENT STUFF TO DO DOWN HERE
+    // -----------------------------------
+
     // The very start.
     void Start()
     {
+        Time.timeScale = 1f;
         weapon = GameObject.FindGameObjectWithTag("Player").GetComponent<WeaponUsage>();
         rueEnemy = GameObject.FindGameObjectWithTag("Rue").GetComponent<RueScript>();
         mainGameUI.gameObject.SetActive(true);
         Debug.Log("Choose your object.");
         isGameOver = false;
+        canPlay = false;
+        if (tutorialPanel != null)
+        {
+            tutorialPanel.SetActive(true);
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
-
+        if (!canPlay) return;
     }
 
     // OnEnable and OnDisable is important that if you press a button, the action will
@@ -68,11 +110,57 @@ public class Gameplay : MonoBehaviour
     private void OnEnable()
     {
         chooseObject.action.started += ObjectChosen;
+        countdownTimer.OnTimerFinished += HandleTimeUp;
+
     }
 
     private void OnDisable()
     {
         chooseObject.action.started -= ObjectChosen;
+        countdownTimer.OnTimerFinished -= HandleTimeUp;
+    }
+
+    // This is to track if the player has finished reading instructions.
+    public void CompleteTutorialAndStart()
+    {
+        if (tutorialPanel != null)
+        {
+            tutorialPanel.SetActive(false);
+        }
+
+        //Ensure that keyboard keys doesn't re-click itself
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+
+        StartTurn();
+    }
+
+    // This manages the start of the turn. 
+    private void StartTurn()
+    {
+        if (isGameOver || isVictory)
+        {
+            return;
+        }
+
+        canPlay = true;
+        countdownTimer.StartCountdown(initialTime);
+    }
+
+    private void HandleTimeUp()
+    {
+        if (!canPlay || isGameOver || isVictory) return;
+
+        // This is so the player can't press a key late. 
+        canPlay = false; 
+        Debug.Log("Time is up! Picking a random sign...");
+        PlaySound(timesUp);
+        GameObject[] options = { scissor, book, paperweight };
+        dealObject = options[Random.Range(0, options.Length)];
+
+        ResolveTurn();
     }
 
     // This is to control the variables that if a certain object 
@@ -80,7 +168,7 @@ public class Gameplay : MonoBehaviour
     private void ObjectChosen(InputAction.CallbackContext obj)
     {
 
-        if (isGameOver || isVictory)
+        if (!canPlay || isGameOver || isVictory)
         {
             return;
         }
@@ -102,17 +190,35 @@ public class Gameplay : MonoBehaviour
             dealObject = paperweight;
             Debug.Log("Paperweight, It Is.");
         }
+        else
+        {
+            return;
+        }
+        canPlay = false;
+        PlaySound(pickItem);
+        ResolveTurn();
+    }
+
+    // -----------------------------------
+    // TURN MANAGEMENT
+    // -----------------------------------
+
+    private void ResolveTurn()
+    {
+        weapon.HighlightTool(dealObject);
         rueObject = rueEnemy.rueRandomTool();
         weapon.checkTools(dealObject, rueObject);
 
         // This will keep track if the player or Rue loses HP.
         if (WeaponUsage.winLosePlayer == true)
         {
+            PlaySound(hitRueSound);
             rueHealth -= 1;
             rueHealthDisplay.text = rueHealth.ToString();
             Debug.Log("Rue Health = " + rueHealth);
         }
         else if (WeaponUsage.winLoseRue == true) {
+            PlaySound(hitAdinSound);
             playerHealth -= 1;
             adinHealthDisplay.text = playerHealth.ToString();
             Debug.Log("Player Health = " + playerHealth);
@@ -134,6 +240,8 @@ public class Gameplay : MonoBehaviour
         if (playerHealth <= 0)
         {
             Debug.Log("Player has lost! Game Over!");
+            PlaySound(adinHasPerished);
+            StartCoroutine(GameOverRoutine());
             gameOver.SetActive(true);
             mainGameUI.gameObject.SetActive(false);
             isGameOver = true;
@@ -141,34 +249,105 @@ public class Gameplay : MonoBehaviour
         else if (rueHealth <= 0)
         {
             Debug.Log("Rue has lost! Next Round!");
+            PlaySound(rueHasLost);
+            StartCoroutine(VictoryRoutine());
             isVictory = true;
             victory.SetActive(true);
             Time.timeScale = 0f; // Freezes physics, animations, and Time.deltaTime
         }
+        else
+        {
+            StartCoroutine(TurnBreakRoutine());
+        }
+    }
+
+    // This area manages very minor breaks from when you either:
+    // win a round, lose, or are proceeding to the next turn.
+
+    // This will have the round wait for a moment before continuing.
+    // Good for giving time for sprites to react.
+    private IEnumerator TurnBreakRoutine()
+    {
+        yield return new WaitForSeconds(0.5f);
+        // Ensures that the object is back to normal color... Heh.
+        weapon.ResetToolVisual();
+        StartTurn();
+    }
+
+    private IEnumerator GameOverRoutine()
+    {
+        yield return new WaitForSeconds(2f);
+
+        gameOver.SetActive(true);
+        mainGameUI.gameObject.SetActive(false);
+    }
+
+    private IEnumerator VictoryRoutine()
+    {
+        yield return new WaitForSeconds(turnBreakDuration);
+
+        victory.SetActive(true);
+        Time.timeScale = 0f; // Safe to freeze time AFTER the pause finishes
     }
 
     // This method is for if Rue has lost all her health.
     // This initializes the next round.
     public void nextRound()
     {
+        if (!isVictory)
+        {
+            return;
+        }
+        // Ensures that all Corountines are killed
+        StopAllCoroutines();
         victory.SetActive(false);
         isVictory = false;
         Time.timeScale = 1f;
 
+        if (EventSystem.current != null)
+        {
+            EventSystem.current.SetSelectedGameObject(null);
+        }
+
+        // Time Decrease
+        initialTime -= Mathf.Max(1f, initialTime - 1f);
+
         rounds += 1;
         Debug.Log("Round " + rounds + " out of " + maxRounds + "!");
+        if (rounds % 3 == 0)
+        {
+            initialTime = 5f;
+        }
 
         // Health Updates
         rueHealth = 3 + 2 * rounds;
-        rueHealthDisplay.text = rueHealth.ToString();
         playerHealth = 3 + rounds;
+
+        if (rounds % 3 == 0)
+        {
+            rueHealth = 3;
+            playerHealth = 3;
+        }
+
+        rueHealthDisplay.text = rueHealth.ToString();
         adinHealthDisplay.text = playerHealth.ToString();
 
         // Max Health Updates
         maxRueHealth = 3 + 2 * rounds;
         maxPlayerHealth = 3 + rounds;
+
+        if (rounds % 3 == 0)
+        {
+            rueHealth = 3;
+            playerHealth = 3;
+        }
+
         underFiftyRue = false;
         underFiftyPlayer = false;
+
+        // Start Again
+        weapon.ResetToolVisual();
+        StartTurn();
     }
 
 }

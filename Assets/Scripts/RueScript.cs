@@ -1,7 +1,6 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
-using UnityEditor.ShaderKeywordFilter;
 
 // This is a script to manage behaviors from Rue, the little girl
 // that you are fighting again.

@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEditor.Tilemaps;
+using System;
 
 // This is the timer class.
 // This class serves the purpose to make the function of the timer
@@ -10,52 +12,43 @@ public class Timer : MonoBehaviour
 
     public TextMeshProUGUI timeDisplay;
     public float timer = 5f;
+    public event Action OnTimerFinished;
     private bool timeIsRunning = false;
-    void Start()
+    private float timeRemaining;
+
+    public void StartCountdown(float customDuration = -1f)
     {
-        DisplayTime(timer);
+        timeRemaining = customDuration > 0f ? customDuration : timer;
+        timeIsRunning = true;
+    }
+
+    public void StopCountdown()
+    {
+        timeIsRunning = false;
     }
 
     // Update is called once per frame
-    void Update()
+    private void Update()
     {
-        TimerDecrease();
-    }
-
-    void TimerDecrease()
-    {
-        while (timeIsRunning)
+        if (!timeIsRunning)
         {
-            if (timer > 0)
-            {
-                timer -= 0.5f * Time.deltaTime;
-                DisplayTime(timer);
-            }
-            else
-            {
-                Debug.Log("Time to shoot!");
-                DisplayTime(timer);
-                timeIsRunning = false;
-                TimerEnd();
-            }
+            return;
+        }
+
+        timeRemaining -= Time.deltaTime;
+
+        if (timeDisplay != null)
+        {
+            timeDisplay.text = Mathf.CeilToInt(Mathf.Max(0, timeRemaining)).ToString();
+        }
+
+        if (timeRemaining <= 0f)
+        {
+            timeRemaining = 0f;
+            timeIsRunning = false;
+            OnTimerFinished?.Invoke();
         }
     }
 
-    void DisplayTime(float currentTime)
-    {
-        // If the time is 0. Then the time will be dished out.
-        if (currentTime < 0)
-        {
-            currentTime = 0;
-        }
-
-        // This will display the time live.
-        timeDisplay.text = currentTime.ToString();
-
-    }
-
-    void TimerEnd()
-    {
-        Debug.Log("Shooting Time...");
-    }
+ 
 }

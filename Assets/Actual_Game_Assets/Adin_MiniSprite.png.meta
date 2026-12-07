@@ -1,0 +1,574 @@
+fileFormatVersion: 2
+guid: 30916b59f4ebe6d4ba844f1dcb0de28b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5733266196046237666
+    second: Adin_MiniSprite_0
+  - first:
+      213: -7402299725925990739
+    second: Adin_MiniSprite_1
+  - first:
+      213: -3914407894295473803
+    second: Adin_MiniSprite_2
+  - first:
+      213: 5556783757979614708
+    second: Adin_MiniSprite_3
+  - first:
+      213: -3476668532908107998
+    second: Adin_MiniSprite_4
+  - first:
+      213: 7792543457839725197
+    second: Adin_MiniSprite_5
+  - first:
+      213: 1437836978733964618
+    second: Adin_MiniSprite_6
+  - first:
+      213: -2307905903948284214
+    second: Adin_MiniSprite_7
+  - first:
+      213: 7564043333672005529
+    second: Adin_MiniSprite_8
+  - first:
+      213: -3878841719809133634
+    second: Adin_MiniSprite_9
+  - first:
+      213: 3370075900536233836
+    second: Adin_MiniSprite_10
+  - first:
+      213: -4581356401955707532
+    second: Adin_MiniSprite_11
+  - first:
+      213: -1567932447283251976
+    second: Adin_MiniSprite_12
+  - first:
+      213: -378496140087830616
+    second: Adin_MiniSprite_13
+  - first:
+      213: 7619479219963364667
+    second: Adin_MiniSprite_14
+  - first:
+      213: 3033307763835431491
+    second: Adin_MiniSprite_15
+  - first:
+      213: -5766705203349650301
+    second: Adin_MiniSprite_16
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Adin_MiniSprite_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 65
+        width: 24
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e10b8e555c85f60b0800000000000000
+      internalID: -5733266196046237666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_1
+      rect:
+        serializedVersion: 2
+        x: 69
+        y: 67
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: daeb53b4e9fb54990800000000000000
+      internalID: -7402299725925990739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_2
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 66
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571988272ca3da9c0800000000000000
+      internalID: -3914407894295473803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_3
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 67
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fdf8040369ad1d40800000000000000
+      internalID: 5556783757979614708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_4
+      rect:
+        serializedVersion: 2
+        x: 110
+        y: 64
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227db36b36460cfc0800000000000000
+      internalID: -3476668532908107998
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_5
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 64
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ab45dfcfca42c60800000000000000
+      internalID: 7792543457839725197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_6
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 34
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ddb5a3d1934f310800000000000000
+      internalID: 1437836978733964618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_7
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 34
+        width: 21
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aceb224eecba8ffd0800000000000000
+      internalID: -2307905903948284214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_8
+      rect:
+        serializedVersion: 2
+        x: 58
+        y: 34
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99f6e210651e8f860800000000000000
+      internalID: 7564043333672005529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_9
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 34
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3bfceb1069b2ac0800000000000000
+      internalID: -3878841719809133634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_10
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 33
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f11951d2ae4ce20800000000000000
+      internalID: 3370075900536233836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_11
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 40
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 475e7ff10a0cb60c0800000000000000
+      internalID: -4581356401955707532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_12
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 4
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f47fd71fb59d3ae0800000000000000
+      internalID: -1567932447283251976
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_13
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 4
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a7553514cf4fbaf0800000000000000
+      internalID: -378496140087830616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_14
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 4
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3503671bf3ddb960800000000000000
+      internalID: 7619479219963364667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_15
+      rect:
+        serializedVersion: 2
+        x: 84
+        y: 4
+        width: 21
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34a68dd0759781a20800000000000000
+      internalID: 3033307763835431491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Adin_MiniSprite_16
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 4
+        width: 26
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38482fdbb2c88ffa0800000000000000
+      internalID: -5766705203349650301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Adin_MiniSprite_0: -5733266196046237666
+      Adin_MiniSprite_1: -7402299725925990739
+      Adin_MiniSprite_10: 3370075900536233836
+      Adin_MiniSprite_11: -4581356401955707532
+      Adin_MiniSprite_12: -1567932447283251976
+      Adin_MiniSprite_13: -378496140087830616
+      Adin_MiniSprite_14: 7619479219963364667
+      Adin_MiniSprite_15: 3033307763835431491
+      Adin_MiniSprite_16: -5766705203349650301
+      Adin_MiniSprite_2: -3914407894295473803
+      Adin_MiniSprite_3: 5556783757979614708
+      Adin_MiniSprite_4: -3476668532908107998
+      Adin_MiniSprite_5: 7792543457839725197
+      Adin_MiniSprite_6: 1437836978733964618
+      Adin_MiniSprite_7: -2307905903948284214
+      Adin_MiniSprite_8: 7564043333672005529
+      Adin_MiniSprite_9: -3878841719809133634
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

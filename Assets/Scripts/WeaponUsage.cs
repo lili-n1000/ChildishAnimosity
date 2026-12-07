@@ -14,6 +14,55 @@ public class WeaponUsage : MonoBehaviour
     public static bool winLosePlayer = false;
     public static bool winLoseRue = false;
 
+    // This is for selection color-switch type thing.
+    [SerializeField] private float liftDist = 0.5f;
+    [SerializeField] private Color selectColor = Color.yellow;
+
+    private GameObject currObject;
+    private Vector3 oriPos;
+    private Color oriColor;
+
+    // This area is for methods that manage color select and stuff!
+    public void HighlightTool(GameObject selectedObj)
+    {
+        ResetToolVisual(); // Reset any previous selection first
+        if (selectedObj == null) return;
+
+        currObject = selectedObj;
+        oriPos = selectedObj.transform.localPosition;
+        selectedObj.transform.localPosition = oriPos + Vector3.up * liftDist;
+
+        if (selectedObj.TryGetComponent(out SpriteRenderer sr))
+        {
+            oriColor = sr.color;
+            sr.color = selectColor;
+        }
+        else if (selectedObj.TryGetComponent(out UnityEngine.UI.Image img))
+        {
+            oriColor = img.color;
+            img.color = selectColor;
+        }
+    }
+
+    public void ResetToolVisual()
+    {
+        if (currObject == null) return;
+
+        currObject.transform.localPosition = oriPos;
+
+        if (currObject.TryGetComponent(out SpriteRenderer sr))
+        {
+            sr.color = oriColor;
+        }
+        else if (currObject.TryGetComponent(out UnityEngine.UI.Image img))
+        {
+            img.color = oriColor;
+        }
+
+        currObject = null;
+    }
+
+
     // This keeps track of the different choices.
     public enum ToolChoice
     {

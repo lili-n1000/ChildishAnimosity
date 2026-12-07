@@ -8,6 +8,7 @@ TagManager:
   - Enemy
   - Rue
   - GameOver
+  - SoundScript
   layers:
   - Default
   - TransparentFX
@@ -56,6 +57,9 @@ TagManager:
     locked: 0
   - name: GameOver
     uniqueID: 2759137009
+    locked: 0
+  - name: TutorialPanel
+    uniqueID: 3838683163
     locked: 0
   m_RenderingLayers:
   - Default
