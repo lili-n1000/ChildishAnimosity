@@ -6,7 +6,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using TMPro;
 using System.Runtime.CompilerServices;
-using Unity.Tutorials.Editor;
 
 // This class is for the main gameplay loop. It will call from other classes to make the game function as intended.
 public class Gameplay : MonoBehaviour
@@ -61,21 +60,29 @@ public class Gameplay : MonoBehaviour
     // -----------------------------------
     // SOUND MANAGEMENT
     // -----------------------------------
-    [SerializeField] private AudioSource sfxSource;
-    [SerializeField] private AudioClip pickItem;
-    [SerializeField] private AudioClip hitRueSound;
-    [SerializeField] private AudioClip finalHitOnRueSound;
-    [SerializeField] private AudioClip tieSound;
-    [SerializeField] private AudioClip hitAdinSound;
-    [SerializeField] private AudioClip adinHasPerished;
-    [SerializeField] private AudioClip rueHasLost;
-    [SerializeField] private AudioClip timesUp;
 
-    private void PlaySound(AudioClip clip)
+    [System.Serializable]
+    public struct SoundEffect
     {
-        if (sfxSource != null && clip != null)
+        public AudioClip clip;
+        [Range(0f, 1f)] public float volume;
+    }
+
+    [SerializeField] private AudioSource sfxSource;
+    [SerializeField] private SoundEffect pickItem;
+    [SerializeField] private SoundEffect hitRueSound;
+    [SerializeField] private SoundEffect finalHitOnRueSound;
+    [SerializeField] private SoundEffect tieSound;
+    [SerializeField] private SoundEffect hitAdinSound;
+    [SerializeField] private SoundEffect adinHasPerished;
+    [SerializeField] private SoundEffect rueHasLost;
+    [SerializeField] private SoundEffect timesUp;
+
+    private void PlaySound(SoundEffect sfx)
+    {
+        if (sfxSource != null && sfx.clip != null)
         {
-            sfxSource.PlayOneShot(clip);
+            sfxSource.PlayOneShot(sfx.clip, sfx.volume);
         }
     }
 
@@ -261,6 +268,10 @@ public class Gameplay : MonoBehaviour
         }
     }
 
+
+    // -----------------------------------
+    // TIME BREAK MANAGEMENT
+    // -----------------------------------
     // This area manages very minor breaks from when you either:
     // win a round, lose, or are proceeding to the next turn.
 
@@ -310,7 +321,7 @@ public class Gameplay : MonoBehaviour
         }
 
         // Time Decrease
-        initialTime -= Mathf.Max(1f, initialTime - 1f);
+        initialTime = Mathf.Max(1f, initialTime - 1f);
 
         rounds += 1;
         Debug.Log("Round " + rounds + " out of " + maxRounds + "!");
