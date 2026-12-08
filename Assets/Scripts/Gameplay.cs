@@ -51,6 +51,14 @@ public class Gameplay : MonoBehaviour
     [SerializeField] private TMP_Text rueHealthDisplay;
     [SerializeField] private TMP_Text adinHealthDisplay;
     [SerializeField] private TMP_Text timeDisplay;
+    [SerializeField] private HurtFlashIcon adinHurt;
+    [SerializeField] private HurtFlashIcon rueHurt;
+
+    // Rue Signals
+    [SerializeField] private GameObject rueScissorSign;
+    [SerializeField] private GameObject rueBookSign;
+    [SerializeField] private GameObject ruePaperweightSign;
+
 
     // Private Boolean Conditions
     private bool isGameOver = false;
@@ -69,6 +77,7 @@ public class Gameplay : MonoBehaviour
         [Range(0f, 1f)] public float volume;
     }
 
+    [SerializeField] private AudioSource bgmSource;
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private SoundEffect pickItem;
     [SerializeField] private SoundEffect hitRueSound;
@@ -100,6 +109,7 @@ public class Gameplay : MonoBehaviour
         weapon = GameObject.FindGameObjectWithTag("Player").GetComponent<WeaponUsage>();
         rueEnemy = GameObject.FindGameObjectWithTag("Rue").GetComponent<RueScript>();
         mainGameUI.gameObject.SetActive(true);
+        adinHurt.SetNormal();
         Debug.Log("Choose your object.");
         isGameOver = false;
         canPlay = false;
@@ -150,6 +160,8 @@ public class Gameplay : MonoBehaviour
     // This manages the start of the turn. 
     private void StartTurn()
     {
+        rueObject = rueEnemy.rueRandomTool();
+        ShowRueSign(rueObject);
         if (isGameOver || isVictory)
         {
             return;
@@ -157,6 +169,44 @@ public class Gameplay : MonoBehaviour
 
         canPlay = true;
         countdownTimer.StartCountdown(initialTime);
+    }
+
+    // Rue Signal Management Zone
+    private void ShowRueSign(GameObject choice)
+    {
+        HideRueSigns();
+        if (choice == null) return;
+
+        string toolName = choice.name.ToLower();
+
+        if (toolName.Contains("scissor") && rueScissorSign != null)
+        {
+            rueScissorSign.SetActive(true);
+        }
+        else if (toolName.Contains("book") && rueBookSign != null)
+        {
+            rueBookSign.SetActive(true);
+        }
+        else if (toolName.Contains("paperweight") && ruePaperweightSign != null)
+        {
+            ruePaperweightSign.SetActive(true);
+        }
+    }
+
+    public void HideRueSigns()
+    {
+        if (rueScissorSign != null)
+        {
+            rueScissorSign.SetActive(false);
+        }
+        if (rueBookSign != null)
+        {
+            rueBookSign.SetActive(false);
+        }
+        if (ruePaperweightSign != null)
+        {
+            ruePaperweightSign.SetActive(false);
+        }
     }
 
     private void HandleTimeUp()
@@ -216,13 +266,16 @@ public class Gameplay : MonoBehaviour
     private void ResolveTurn()
     {
         weapon.HighlightTool(dealObject);
-        rueObject = rueEnemy.rueRandomTool();
         weapon.checkTools(dealObject, rueObject);
 
         // This will keep track if the player or Rue loses HP.
         if (WeaponUsage.winLosePlayer == true)
         {
             PlaySound(hitRueSound);
+            if (rueHurt != null)
+            {
+                rueHurt.TriggerHurtIcon();
+            }
             rueHealth -= 1;
             rueHealthDisplay.text = rueHealth.ToString();
             Debug.Log("Rue Health = " + rueHealth);
@@ -257,6 +310,10 @@ public class Gameplay : MonoBehaviour
         else
         {
             PlaySound(hitAdinSound);
+            if (adinHurt != null)
+            {
+                adinHurt.TriggerHurtIcon();
+            }
             playerHealth -= 1;
             adinHealthDisplay.text = playerHealth.ToString();
             Debug.Log("Player Health = " + playerHealth);
@@ -283,11 +340,18 @@ public class Gameplay : MonoBehaviour
         if (playerHealth <= 0)
         {
             Debug.Log("Player has lost! Game Over!");
+            isGameOver = true;
+            canPlay = false;
+            if (adinHurt != null)
+            {
+                adinHurt.PermaHurt();
+            }
+            if (bgmSource != null)
+            {
+                bgmSource.Stop(); // Stops the looping music completely
+            }
             PlaySound(adinHasPerished);
             StartCoroutine(GameOverRoutine());
-            gameOver.SetActive(true);
-            mainGameUI.gameObject.SetActive(false);
-            isGameOver = true;
         }
         else if (rueHealth <= 0)
         {
@@ -295,8 +359,6 @@ public class Gameplay : MonoBehaviour
             PlaySound(rueHasLost);
             StartCoroutine(VictoryRoutine());
             isVictory = true;
-            victory.SetActive(true);
-            Time.timeScale = 0f; // Freezes physics, animations, and Time.deltaTime
         }
         else
         {
@@ -322,8 +384,9 @@ public class Gameplay : MonoBehaviour
 
     private IEnumerator GameOverRoutine()
     {
-        yield return new WaitForSeconds(2f);
+        yield return new WaitForSeconds(2.5f);
 
+        weapon.ResetToolVisual();
         gameOver.SetActive(true);
         mainGameUI.gameObject.SetActive(false);
     }
@@ -331,7 +394,6 @@ public class Gameplay : MonoBehaviour
     private IEnumerator VictoryRoutine()
     {
         yield return new WaitForSeconds(turnBreakDuration);
-
         victory.SetActive(true);
         Time.timeScale = 0f; // Safe to freeze time AFTER the pause finishes
     }

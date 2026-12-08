@@ -3,6 +3,7 @@ using System.Collections;
 
 public class MinigameFadeIn : MonoBehaviour
 {
+    // How long it will take for the minigame window to fade-in
     [SerializeField] private float fadeDuration = 0.25f;
 
     private SpriteRenderer[] childSprites;

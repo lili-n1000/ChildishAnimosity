@@ -31,7 +31,6 @@ public class RueScript : MonoBehaviour
         objectList.Add(scissor);
         objectList.Add(book);
         objectList.Add(paperweight);
-
     }
     
 
