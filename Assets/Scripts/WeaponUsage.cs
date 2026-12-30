@@ -8,8 +8,6 @@ using TMPro;
 // If Rue deals Rock, and you deal paper, you win. Tools will continue 
 public class WeaponUsage : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     // Win Condition: True for Win, false for lose
     public static bool winLosePlayer = false;
     public static bool winLoseRue = false;
@@ -102,8 +100,6 @@ public class WeaponUsage : MonoBehaviour
             Debug.LogError("Rue's object name doesn't match any Enum! Make sure Rue has an object assigned.");
             return;
         }
-
-        // 3. Now run your power hierarchy logic
         objectPowerHierarchy(playerTool, rueTool);
     }
 

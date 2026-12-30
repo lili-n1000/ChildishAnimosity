@@ -15,7 +15,7 @@ public class Gameplay : MonoBehaviour
     // -----------------------------------
 
     // This will keep track of rounds as well as max rounds.
-    public int rounds = 0;
+    public int rounds = 1;
     public int maxRounds = 9;
 
     // Health of Rue or Player
@@ -23,7 +23,8 @@ public class Gameplay : MonoBehaviour
     public float maxPlayerHealth = 3f;
     public float rueHealth = 3f;
     public float maxRueHealth = 3f;
-    public float initialTime = 5f;
+    public float initialTime;
+    public float baseTime = 5f;
 
     // Object Stuff
     public GameObject scissor, book, paperweight;
@@ -51,14 +52,27 @@ public class Gameplay : MonoBehaviour
     [SerializeField] private TMP_Text rueHealthDisplay;
     [SerializeField] private TMP_Text adinHealthDisplay;
     [SerializeField] private TMP_Text timeDisplay;
+    [SerializeField] private TMP_Text roundDisplay;
+    [SerializeField] private GameObject deadAdin;
     [SerializeField] private HurtFlashIcon adinHurt;
     [SerializeField] private HurtFlashIcon rueHurt;
+    [SerializeField] private GameObject tieFlash;
+    [SerializeField] private GameObject timesUpFlash;
 
     // Rue Signals
-    [SerializeField] private GameObject rueScissorSign;
+    // For Scissor, it is a whole new sprite for her main one. Doesn't operate like the other two.
+    [SerializeField] private SpriteRenderer rueSpriteRenderer;
+    [SerializeField] private Sprite defaultRue;
+    [SerializeField] private Sprite scissorRue;
+    [SerializeField] private Sprite rueAttacks;
+    private float rueWindUp = 0.5f;
+    private float rueShuffle = 0.75f;
+    // Other Signals
     [SerializeField] private GameObject rueBookSign;
     [SerializeField] private GameObject ruePaperweightSign;
 
+    // Final Victory Condition/Screens
+    [SerializeField] private GameObject finalVictoryScreen;
 
     // Private Boolean Conditions
     private bool isGameOver = false;
@@ -85,10 +99,10 @@ public class Gameplay : MonoBehaviour
     [SerializeField] private SoundEffect tieSound;
     [SerializeField] private SoundEffect hitAdinSound;
     [SerializeField] private SoundEffect adinHasPerished;
-    [SerializeField] private SoundEffect rueHasLost;
     [SerializeField] private SoundEffect timesUp;
     [SerializeField] private SoundEffect attackBlockSuccess;
     [SerializeField] private SoundEffect rueCry;
+    [SerializeField] private SoundEffect finalVictoryChime;
 
     private void PlaySound(SoundEffect sfx)
     {
@@ -109,6 +123,8 @@ public class Gameplay : MonoBehaviour
         weapon = GameObject.FindGameObjectWithTag("Player").GetComponent<WeaponUsage>();
         rueEnemy = GameObject.FindGameObjectWithTag("Rue").GetComponent<RueScript>();
         mainGameUI.gameObject.SetActive(true);
+        finalVictoryScreen.SetActive(false);
+        deadAdin.SetActive(false);
         adinHurt.SetNormal();
         Debug.Log("Choose your object.");
         isGameOver = false;
@@ -172,16 +188,24 @@ public class Gameplay : MonoBehaviour
     }
 
     // Rue Signal Management Zone
+    
+    // This shows the signals of Rue's objects.
     private void ShowRueSign(GameObject choice)
     {
         HideRueSigns();
-        if (choice == null) return;
+        if (choice == null)
+        {
+            return;
+        }
 
         string toolName = choice.name.ToLower();
 
-        if (toolName.Contains("scissor") && rueScissorSign != null)
+        if (toolName.Contains("scissor"))
         {
-            rueScissorSign.SetActive(true);
+            if (rueSpriteRenderer != null && scissorRue != null)
+            {
+                rueSpriteRenderer.sprite = scissorRue;
+            }
         }
         else if (toolName.Contains("book") && rueBookSign != null)
         {
@@ -193,11 +217,12 @@ public class Gameplay : MonoBehaviour
         }
     }
 
+    // Hides away the signals
     public void HideRueSigns()
     {
-        if (rueScissorSign != null)
+        if (rueSpriteRenderer != null && defaultRue != null)
         {
-            rueScissorSign.SetActive(false);
+            rueSpriteRenderer.sprite = defaultRue;
         }
         if (rueBookSign != null)
         {
@@ -215,12 +240,16 @@ public class Gameplay : MonoBehaviour
 
         // This is so the player can't press a key late. 
         canPlay = false; 
+        if (timesUpFlash != null)
+        {
+            timesUpFlash.SetActive(true);
+        }
         Debug.Log("Time is up! Picking a random sign...");
         PlaySound(timesUp);
         GameObject[] options = { scissor, book, paperweight };
         dealObject = options[Random.Range(0, options.Length)];
 
-        ResolveTurn();
+        StartCoroutine(TimesUpRoutine());
     }
 
     // This is to control the variables that if a certain object 
@@ -265,6 +294,9 @@ public class Gameplay : MonoBehaviour
 
     private void ResolveTurn()
     {
+
+        // The item will turn red upon selection!
+        // Checking pair ups now.
         weapon.HighlightTool(dealObject);
         weapon.checkTools(dealObject, rueObject);
 
@@ -285,12 +317,21 @@ public class Gameplay : MonoBehaviour
         else if (WeaponUsage.winLoseRue == true) 
         {
             Debug.Log($"Rue attacked with {weapon.rueTool}! Defend yourself!");
+            if (rueSpriteRenderer != null && rueAttacks != null)
+            {
+                rueSpriteRenderer.sprite = rueAttacks;
+            }
+
             countdownTimer.StopCountdown();
-            minigame.StartMinigame(weapon.rueTool, HandleMinigameResult);
+            StartCoroutine(RueAttackRoutine());
         }
         else
         {
             PlaySound(tieSound);
+            if (tieFlash != null)
+            {
+                tieFlash.SetActive(true);
+            }
             Debug.Log("It's a tie!");
             StartCoroutine(TurnBreakRoutine());
         }
@@ -304,6 +345,7 @@ public class Gameplay : MonoBehaviour
     {
         if (savedHealth)
         {
+            PlaySound(attackBlockSuccess);
             Debug.Log("Successfully Blocked!");
             StartCoroutine(TurnBreakRoutine());
         }
@@ -342,9 +384,9 @@ public class Gameplay : MonoBehaviour
             Debug.Log("Player has lost! Game Over!");
             isGameOver = true;
             canPlay = false;
-            if (adinHurt != null)
+            if (deadAdin != null)
             {
-                adinHurt.PermaHurt();
+                deadAdin.SetActive(true);
             }
             if (bgmSource != null)
             {
@@ -355,10 +397,25 @@ public class Gameplay : MonoBehaviour
         }
         else if (rueHealth <= 0)
         {
-            Debug.Log("Rue has lost! Next Round!");
-            PlaySound(rueHasLost);
-            StartCoroutine(VictoryRoutine());
-            isVictory = true;
+            if (rounds + 1 >= maxRounds)
+            {
+                Debug.Log("Final Round Won!");
+                if (bgmSource != null)
+                {
+                    bgmSource.Stop();
+                }
+                isVictory = true;
+                PlaySound(rueCry);
+                StartCoroutine(FinalVictoryRoutine());
+            }
+            else
+            {
+                Debug.Log("Rue has lost! Next Round!");
+                PlaySound(finalHitOnRueSound);
+                StartCoroutine(VictoryRoutine());
+                isVictory = true;
+            }
+
         }
         else
         {
@@ -374,18 +431,49 @@ public class Gameplay : MonoBehaviour
 
     // This will have the round wait for a moment before continuing.
     // Good for giving time for sprites to react.
+
+    // Self-Note: Coroutines are very helpful for adding breaks between rounds
+    // and giving the player a little lee-way room to recover before going to the next round.
     private IEnumerator TurnBreakRoutine()
     {
         yield return new WaitForSeconds(0.5f);
+        if (tieFlash != null)
+        {
+            tieFlash.SetActive(false);
+        }
         // Ensures that the object is back to normal color... Heh.
         weapon.ResetToolVisual();
         StartTurn();
+    }
+
+    private IEnumerator RueAttackRoutine()
+    {
+        yield return new WaitForSeconds(rueWindUp);
+
+        if (rueSpriteRenderer != null && defaultRue != null)
+        {
+            rueSpriteRenderer.sprite = defaultRue;
+        }
+
+        if (minigame != null)
+        {
+            minigame.StartMinigame(weapon.rueTool, HandleMinigameResult);
+        }
+        else
+        {
+            HandleMinigameResult(false);
+        }
+
     }
 
     private IEnumerator GameOverRoutine()
     {
         yield return new WaitForSeconds(2.5f);
 
+        if (deadAdin != null)
+        {
+            deadAdin.SetActive(false);
+        }
         weapon.ResetToolVisual();
         gameOver.SetActive(true);
         mainGameUI.gameObject.SetActive(false);
@@ -394,8 +482,33 @@ public class Gameplay : MonoBehaviour
     private IEnumerator VictoryRoutine()
     {
         yield return new WaitForSeconds(turnBreakDuration);
+        roundDisplay.text = "ROUND " + (rounds + 1);
         victory.SetActive(true);
         Time.timeScale = 0f; // Safe to freeze time AFTER the pause finishes
+    }
+
+    private IEnumerator FinalVictoryRoutine()
+    {
+        yield return new WaitForSeconds(1.5f);
+        if (!isVictory) yield break;
+
+        PlaySound(finalVictoryChime);
+        weapon.ResetToolVisual();
+        finalVictoryScreen.SetActive(true);
+        mainGameUI.gameObject.SetActive(false);
+        Time.timeScale = 0f;
+    }
+    
+    private IEnumerator TimesUpRoutine()
+    {
+        yield return new WaitForSeconds(0.25f);
+
+        if (timesUpFlash != null)
+        {
+            timesUpFlash.SetActive(false);
+        }
+
+        ResolveTurn();
     }
 
     // This method is for if Rue has lost all her health.
@@ -417,37 +530,73 @@ public class Gameplay : MonoBehaviour
             EventSystem.current.SetSelectedGameObject(null);
         }
 
-        // Time Decrease
-        initialTime = Mathf.Max(1f, initialTime - 1f);
+        // Time Decrease when it gets to rounds 4, and 7. 
+        // Basically, every three rounds, the time to pick your object is going to be smaller.
+        // So act quickly.
+        if (rounds == 1 || rounds == 2 || rounds == 3)
+        {
+            initialTime = baseTime;
+        }
+        else if (rounds == 4 || rounds == 5 || rounds == 6)
+        {
+            initialTime = Mathf.Max(1f, baseTime - 2f);
+        }
+        else if (rounds == 7 || rounds == 8 || rounds == 9)
+        {
+            initialTime = Mathf.Max(1f, baseTime - 3f);
+        }
 
         rounds += 1;
         Debug.Log("Round " + rounds + " out of " + maxRounds + "!");
-        if (rounds % 3 == 0)
-        {
-            initialTime = 5f;
-        }
+
 
         // Health Updates
-        rueHealth = 3 + 2 * rounds;
-        playerHealth = 3 + rounds;
-
-        if (rounds % 3 == 0)
+        // Every three rounds, health returns back to the start.
+        if (rounds == 1 || rounds == 2 || rounds == 3)
+        {
+            rueHealth = 3 + 2 * rounds;
+            playerHealth = 3 + rounds;
+        }
+        else if (rounds % 3 == 1)
         {
             rueHealth = 3;
             playerHealth = 3;
+        }
+        else if (rounds % 3 == 2)
+        {
+            rueHealth = 3 + 2;
+            playerHealth = 3 + 1;
+        }
+        else if (rounds % 3 == 0)
+        {
+            rueHealth = 3 + 4;
+            playerHealth = 3 + 2;
         }
 
         rueHealthDisplay.text = rueHealth.ToString();
         adinHealthDisplay.text = playerHealth.ToString();
 
         // Max Health Updates
-        maxRueHealth = 3 + 2 * rounds;
-        maxPlayerHealth = 3 + rounds;
-
-        if (rounds % 3 == 0)
+        // Every three rounds, health returns back to the start.
+        if (rounds == 1 || rounds == 2 || rounds == 3)
         {
-            rueHealth = 3;
-            playerHealth = 3;
+            maxRueHealth = 3 + 2 * rounds;
+            maxPlayerHealth = 3 + rounds;
+        }
+        else if (rounds % 3 == 1)
+        {
+            maxRueHealth = 3;
+            maxPlayerHealth = 3;
+        }
+        else if (rounds % 3 == 2)
+        {
+            maxRueHealth = 3 + 2;
+            maxPlayerHealth = 3 + 1;
+        }
+        else if (rounds % 3 == 0)
+        {
+            maxRueHealth = 3 + 4;
+            maxPlayerHealth = 3 + 2;
         }
 
         underFiftyRue = false;

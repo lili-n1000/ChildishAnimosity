@@ -2,18 +2,18 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
+// This class controls how the scissor spawns in.
 public class ScissorSpawner : MonoBehaviour
 {
     [SerializeField] private MinigameManager minigameManager;
     [SerializeField] private GameObject scissorPrefab;
 
-    [SerializeField] private SpriteRenderer playBoxRenderer; // Drag your black box sprite here!
-    [SerializeField] private float spawnOffset = 1.5f;       // Distance outside the box edge to spawn
+    [SerializeField] private SpriteRenderer playBoxRenderer;
+    [SerializeField] private float spawnOffset = 1.5f;
+    // Distance outside the box edge to spawn
 
     private Vector2 GetBoxMin() => playBoxRenderer != null ? (Vector2)playBoxRenderer.bounds.min : new Vector2(-3f, -3f);
     private Vector2 GetBoxMax() => playBoxRenderer != null ? (Vector2)playBoxRenderer.bounds.max : new Vector2(3f, 3f);
-
-
 
     [SerializeField] private float surviveDuration = 5f;
     [SerializeField] private float spawnInterval = 0.7f;
@@ -21,6 +21,7 @@ public class ScissorSpawner : MonoBehaviour
 
     private Coroutine minigameRoutine;
 
+    // Makes sure the game functions
     private void OnEnable()
     {
         minigameRoutine = StartCoroutine(RunScissorMinigame());
@@ -34,12 +35,15 @@ public class ScissorSpawner : MonoBehaviour
         }
 
         // Clean up any leftover scissors still on screen when the minigame closes
+        // Previously, there was a stray left beforehand, so let's not do that again.
         foreach (ScissorProjectile activeScissor in FindObjectsByType<ScissorProjectile>())
         {
             Destroy(activeScissor.gameObject);
         }
     }
 
+    // Makes sure the scissor minigame is running as it should.
+    // Time starts at 0. 
     private IEnumerator RunScissorMinigame()
     {
         // Wait for the box to fade in.
@@ -78,18 +82,18 @@ public class ScissorSpawner : MonoBehaviour
         Vector2 max = GetBoxMax();
         Vector2 boxCenter = (min + max) * 0.5f;
 
-        // Radius from the center of the box to the farthest corner, plus your spawn margin
+        // The radius from the center of the box to the farthest corner, plus your spawn margin
         float spawnRadius = Vector2.Distance(boxCenter, max) + spawnOffset;
 
-        // Pick any random angle around the outside of the box (0 to 360 degrees)
+        // This picks any random angle around the outside of the box (0 to 360 degrees)
         float randomAngle = Random.Range(0f, 360f) * Mathf.Deg2Rad;
         Vector2 outwardDir = new Vector2(Mathf.Cos(randomAngle), Mathf.Sin(randomAngle));
 
-        // Spawn outside the box and slice straight across toward the opposite side
+        // This spawns outside the box and slice straight across toward the opposite side
         Vector2 spawnPos = boxCenter + outwardDir * spawnRadius;
         Vector2 sliceDirection = -outwardDir;
 
-        // Total distance to cross the entire box and exit the other side
+        // The total distance to cross the entire box and exit the other side
         float totalTravelDistance = spawnRadius * 2f;
         float exactLifetime = totalTravelDistance / scissorSpeed;
 

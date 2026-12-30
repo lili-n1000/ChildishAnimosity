@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -5,6 +6,7 @@ using UnityEngine.UI;
 
 public class BookMinigameScript : MonoBehaviour
 {
+    // Display Variables
     [SerializeField] private MinigameManager manager;
     [SerializeField] private Slider pageProgress;
     [SerializeField] private TMP_Text promptText;
@@ -12,9 +14,17 @@ public class BookMinigameScript : MonoBehaviour
     public TextMeshProUGUI pageDisplay;
     private bool timeIsRunning = false;
 
+    // Page Flipping
+    [SerializeField] private SpriteRenderer bookRenderer;
+    [SerializeField] private Sprite normalBook;
+    [SerializeField] private Sprite turnedBook;
+    [SerializeField] private float flipSpeed;
+    private Coroutine flipRoutine;
+
     [SerializeField] private int pagesNeeded = 12;
     [SerializeField] private float timeLimit = 3.5f;
 
+    // Other Important Variables
     private int currentPages = 0;
     private float timeRemaining;
     private bool isRunning = false;
@@ -26,11 +36,23 @@ public class BookMinigameScript : MonoBehaviour
         timeRemaining = timeLimit;
         isRunning = true;
 
+        SetBookSprite(normalBook);
+
         if (pageProgress != null)
         {
             pageProgress.maxValue = pagesNeeded;
             pageProgress.value = 0;
         }
+    }
+
+    private void OnDisable()
+    {
+        if (flipRoutine != null)
+        {
+            StopCoroutine(flipRoutine);
+            flipRoutine = null;
+        }
+        SetBookSprite(normalBook);
     }
 
     private void Update()
@@ -50,7 +72,13 @@ public class BookMinigameScript : MonoBehaviour
         if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             currentPages++;
-            if (pageProgress != null) pageProgress.value = currentPages;
+            if (pageProgress != null)
+            {
+                pageProgress.value = currentPages;
+            }
+
+            TriggerPageFlip();
+
             if (pageDisplay != null)
             {
                 pageDisplay.text = Mathf.CeilToInt(Mathf.Max(0, currentPages)).ToString();
@@ -70,6 +98,33 @@ public class BookMinigameScript : MonoBehaviour
         {
             isRunning = false;
             manager.CompleteMinigame(false);
+        }
+    }
+
+    private void TriggerPageFlip()
+    {
+        if (flipRoutine != null)
+        {
+            StopCoroutine(flipRoutine);
+        }
+        flipRoutine = StartCoroutine(PageFlipRoutine());
+    }
+
+    private IEnumerator PageFlipRoutine()
+    {
+        SetBookSprite(turnedBook);
+
+        yield return new WaitForSeconds(flipSpeed);
+
+        SetBookSprite(normalBook);
+        flipRoutine = null;
+    }
+
+    private void SetBookSprite(Sprite newSprite)
+    {
+        if (bookRenderer != null && newSprite != null)
+        {
+            bookRenderer.sprite = newSprite;
         }
     }
 }

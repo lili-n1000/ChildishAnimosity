@@ -1,10 +1,16 @@
 using UnityEngine;
 
+// This is a class that controls the scissor projectile's movement and speed
+// as well as how long it lasts on the screen
+// it also controls the triggers for a win and lose case.
+
 public class ScissorProjectile : MonoBehaviour
 {
+    // Life/Speed of the Scissor
     [SerializeField] private float sliceSpeed = 8f;
     [SerializeField] private float lifetime = 4f;
 
+    // Fields for Fading-In Mechanism
     [SerializeField] private float fadeInDuration = 0.25f;
     [SerializeField] private float fadeOutDuration = 0.35f;
     [SerializeField] private float rotationOffset = -90f;
@@ -24,6 +30,8 @@ public class ScissorProjectile : MonoBehaviour
         }
     }
 
+    // Spawn the Scissor in the correct direction
+    // Controls how fast and how long it exists
     public void Initialize(Vector2 direction, float speed, float customLifetime, MinigameManager manager)
     {
         moveDirection = direction.normalized;
@@ -39,6 +47,7 @@ public class ScissorProjectile : MonoBehaviour
         Destroy(gameObject, lifetime);
     }
 
+    // Ensures that the projectile is moving at a steady rate that it was given
     private void Update()
     {
         elapsedTime += Time.deltaTime;
@@ -47,9 +56,13 @@ public class ScissorProjectile : MonoBehaviour
         UpdateFade();
     }
 
+    // Controls how the sprite slowly fades out when it meets its endpoint
     private void UpdateFade()
     {
-        if (spriteRenderer == null) return;
+        if (spriteRenderer == null)
+        {
+            return;
+        }
 
         float alpha = 1f;
 
@@ -66,6 +79,7 @@ public class ScissorProjectile : MonoBehaviour
         SetAlpha(alpha);
     }
 
+    // Controls the opacity of the object
     private void SetAlpha(float alpha)
     {
         Color c = spriteRenderer.color;
@@ -73,6 +87,7 @@ public class ScissorProjectile : MonoBehaviour
         spriteRenderer.color = c;
     }
 
+    // Controls when the player is hit by the scissor's trigger collider to lose the turn
     private void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
